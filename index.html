@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Odečty vody</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    input, button { padding: 10px; margin: 5px; }
+  </style>
+</head>
+<body>
+
+<h1>Odečty vody</h1>
+
+<input id="value" type="number" placeholder="Zadej stav" />
+<button onclick="save()">Uložit</button>
+
+<h2>Historie</h2>
+<ul id="list"></ul>
+
+<script>
+  let data = JSON.parse(localStorage.getItem("water")) || [];
+
+  function render() {
+    document.getElementById("list").innerHTML =
+      data.map(v => "<li>" + v + "</li>").join("");
+  }
+
+  function save() {
+    const val = document.getElementById("value").value;
+    if (!val) return;
+    data.push(val);
+    localStorage.setItem("water", JSON.stringify(data));
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
